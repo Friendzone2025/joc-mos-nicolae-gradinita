@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moș Nicolae a sosit la grădiniță!</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Configurare fonturi rotunjite și prietenoase pentru copii de 5-6 ani */
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: radial-gradient(circle at top, #1e3a8a 0%, #0f172a 65%, #090d16 100%);
+      min-height: 100vh;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Animații blânde pentru atmosfera de iarnă și Moș Nicolae */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(2deg); }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.88) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px) rotate(-2deg); }
+      40% { transform: translateX(7px) rotate(2deg); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    @keyframes pulseGold {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.55); }
+      50% { box-shadow: 0 0 0 12px rgba(251, 191, 36, 0); }
+    }
+
+    .animate-float {
+      animation: floatSlow 3.6s ease-in-out infinite;
+    }
+
+    .animate-pop {
+      animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .animate-shake {
+      animation: gentleShake 0.45s ease-in-out;
+    }
+
+    .pulse-gold {
+      animation: pulseGold 2s infinite;
+    }
+
+    /* Fulgii decorativi din fundal */
+    .snowflake {
+      position: fixed;
+      top: -2rem;
+      color: rgba(255, 255, 255, 0.28);
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-2rem) translateX(0) rotate(0deg); }
+      50% { transform: translateY(50vh) translateX(18px) rotate(180deg); }
+      100% { transform: translateY(105vh) translateX(-14px) rotate(360deg); }
+    }
+
+    /* Stil carduri interactive inspirate de Genially */
+    .genially-card {
+      background: linear-gradient(180deg, #fffdf7 0%, #fef9ec 100%);
+      border: 3px solid #fde68a;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.28), inset 0 2px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .tile-btn {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .tile-btn:hover:not(:disabled) {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 10px 18px rgba(30, 58, 138, 0.16);
+    }
+
+    .tile-btn:active:not(:disabled) {
+      transform: translateY(0px) scale(0.98);
+    }
+  </style>
+</head>
+<body class="selection:bg-amber-300 selection:text-slate-900">
+
+  <!-- Fulgi de nea decorativi generați discret -->
+  <div id="snow-container" aria-hidden="true"></div>
+
+  <!-- Container principal aplicație -->
+  <div class="relative z-10 max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 min-h-screen flex flex-col justify-between">
+
+    <!-- Antet superior cu titlu, stele, sunet și navigare educatoare -->
+    <header class="bg-white/95 backdrop-blur-md rounded-3xl border-2 border-amber-300 shadow-xl p-3 sm:p-4 mb-4 sm:mb-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand / Titlu -->
+        <button onclick="goToScreen('intro')" class="flex items-center gap-3 text-left group focus:outline-none">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-red-600 to-red-800 border-2 border-amber-300 flex items-center justify-center text-2xl sm:text-3xl shadow-md group-hover:scale-105 transition-transform">
+            🎅
+          </div>
+          <div>
+            <div class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-amber-700">
+              Grupa Mare • Activitate Interactivă
+            </div>
+            <h1 class="font-display text-lg sm:text-2xl font-bold text-slate-900 leading-tight">
+              Moș Nicolae la Grădiniță
+            </h1>
+          </div>
+        </button>
+
+        <!-- Controale dreapta: Stele, Sunet, Meniu / Sărit probă -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <!-- Contor stele -->
+          <div class="flex items-center gap-1.5 bg-amber-100 border-2 border-amber-300 text-amber-900 font-extrabold px-3 py-2 rounded-2xl text-sm sm:text-base shadow-sm" title="Stele câștigate">
+            <span class="text-lg sm:text-xl">⭐</span>
+            <span id="stars-count">0</span>
+            <span class="text-amber-700/80 text-xs sm:text-sm">/ 5</span>
+          </div>
+
+          <!-- Buton Sunet Web Audio API -->
+          <button id="sound-toggle-btn" onclick="toggleSound()" class="flex items-center gap-1.5 bg-sky-100 hover:bg-sky-200 active:scale-95 text-sky-900 font-bold px-3 py-2 rounded-2xl border-2 border-sky-300 text-sm sm:text-base transition cursor-pointer" aria-label="Activează sau oprește sunetele">
+            <span id="sound-icon">🔊</span>
+            <span id="sound-label" class="hidden sm:inline">Sunet ON</span>
+          </button>
+
+          <!-- Buton rapid către hartă / educatoare -->
+          <button onclick="toggleStageDrawer()" class="flex items-center gap-1.5 bg-indigo-100 hover:bg-indigo-200 active:scale-95 text-indigo-950 font-bold px-3 py-2 rounded-2xl border-2 border-indigo-300 text-sm sm:text-base transition cursor-pointer" title="Navigare rapidă între probe (pentru educatoare)">
+            <span>🗺️</span>
+            <span>Probe</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bară de progres cu cele 5 probe -->
+      <div class="mt-3 pt-3 border-t border-amber-100">
+        <div class="grid grid-cols-5 gap-1.5 sm:gap-2.5" id="stepper-bar">
+          <!-- Populat dinamic din JS -->
+        </div>
+      </div>
+
+      <!-- Panou retractabil de navigare rapidă pentru educatoare -->
+      <div id="teacher-nav" class="hidden mt-3 pt-3 border-t border-indigo-200 bg-indigo-50/90 rounded-2xl p-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs sm:text-sm font-extrabold text-indigo-950">
+            👩‍🏫 Meniu rapid cadre didactice (selectează orice probă):
+          </span>
+          <button onclick="resetEntireGame()" class="text-xs font-extrabold bg-rose-100 hover:bg-rose-200 text-rose-800 border border-rose-300 px-2.5 py-1 rounded-xl cursor-pointer">
+            ↻ Resetează jocul
+          </button>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="goToStage(0); toggleStageDrawer();" class="px-3 py-1.5 rounded-xl bg-white hover:bg-amber-100 border border-indigo-200 text-xs sm:text-sm font-bold text-slate-800 cursor-pointer">1. Ce se mănâncă?</button>
+          <button onclick="goToStage(1); toggleStageDrawer();" class="px-3 py-1.5 rounded-xl bg-white hover:bg-amber-100 border border-indigo-200 text-xs sm:text-sm font-bold text-slate-800 cursor-pointer">2. Sortare cadouri</button>
+          <button onclick="goToStage(2); toggleStageDrawer();" class="px-3 py-1.5 rounded-xl bg-white hover:bg-amber-100 border border-indigo-200 text-xs sm:text-sm font-bold text-slate-800 cursor-pointer">3. Numără & Cifra</button>
+          <button onclick="goToStage(3); toggleStageDrawer();" class="px-3 py-1.5 rounded-xl bg-white hover:bg-amber-100 border border-indigo-200 text-xs sm:text-sm font-bold text-slate-800 cursor-pointer">4. Litera inițială</button>
+          <button onclick="goToStage(4); toggleStageDrawer();" class="px-3 py-1.5 rounded-xl bg-white hover:bg-amber-100 border border-indigo-200 text-xs sm:text-sm font-bold text-slate-800 cursor-pointer">5. Adunare & Scădere</button>
+          <button onclick="goToScreen('finish'); toggleStageDrawer();" class="px-3 py-1.5 rounded-xl bg-amber-200 hover:bg-amber-300 border border-amber-400 text-xs sm:text-sm font-extrabold text-amber-950 cursor-pointer">🏆 Diploma finală</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Zonă principală de conținut -->
+    <main id="app-content" class="flex-grow flex flex-col justify-center">
+      <!-- Conținutul ecranului curent este randat aici -->
+    </main>
+
+    <!-- Subsol discret -->
+    <footer class="mt-6 text-center text-xs sm:text-sm text-sky-100/80 font-semibold">
+      ✨ Sacul fermecat al lui Moș Nicolae • Activitate de matematică, limba română și cunoașterea mediului pentru Grupa Mare ✨
+    </footer>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. SISTEM SUNETE PRIETENOASE WEB AUDIO API (FĂRĂ FIȘIERE EXTERNE)
+       ========================================================================= */
+    const SoundFX = (() => {
+      let ctx = null;
+      let enabled = true;
+
+      function ensureContext() {
+        if (!enabled) return null;
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) {
+            ctx = new AudioCtx();
+          }
+        }
+        if (ctx && ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+        return ctx;
+      }
+
+      function playTone(freq, duration, type = 'sine', delay = 0, gainVal = 0.14) {
+        const audioCtx = ensureContext();
+        if (!audioCtx) return;
+
+        try {
+          const now = audioCtx.currentTime + delay;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(now);
+          osc.stop(now + duration + 0.03);
+        } catch (err) {
+          // Ignorăm erorile audio dacă browserul blochează sunetul
+        }
+      }
+
+      return {
+        isEnabled: () => enabled,
+        setEnabled: (val) => {
+          enabled = val;
+          if (enabled) ensureContext();
+        },
+        click: () => {
+          playTone(520, 0.08, 'triangle', 0, 0.1);
+        },
+        good: () => {
+          playTone(523.25, 0.12, 'triangle', 0, 0.14);
+          playTone(659.25, 0.12, 'triangle', 0.09, 0.14);
+          playTone(783.99, 0.22, 'triangle', 0.18, 0.16);
+        },
+        gentleRetry: () => {
+          playTone(330, 0.14, 'sine', 0, 0.11);
+          playTone(293.66, 0.18, 'sine', 0.12, 0.1);
+        },
+        fanfare: () => {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((n, idx) => {
+            playTone(n, 0.22, 'triangle', idx * 0.13, 0.15);
+          });
+        },
+        // Pronunție blândă prin SpeechSynthesis (opțional, când sunetul este activat)
+        speak: (text) => {
+          if (!enabled) return;
+          if ('speechSynthesis' in window) {
+            try {
+              window.speechSynthesis.cancel();
+              const utter = new SpeechSynthesisUtterance(text);
+              utter.lang = 'ro-RO';
+              utter.rate = 0.92;
+              utter.pitch = 1.12;
+              window.speechSynthesis.speak(utter);
+            } catch (e) {
+              // Ignorăm dacă sinteza vocală nu este disponibilă
+            }
+          }
+        }
+      };
+    })();
+
+    /* =========================================================================
+       2. DATELE JOCULUI (5 PROBE COMPLETE CONFORM CERINȚELOR)
+       ========================================================================= */
+    const STAGES_META = [
+      { id: 0, title: 'Proba 1', short: 'Ce se mănâncă?', icon: '🍎' },
+      { id: 1, title: 'Proba 2', short: 'Categorii cadouri', icon: '🎁' },
+      { id: 2, title: 'Proba 3', short: 'Numără & Cifra', icon: '🔢' },
+      { id: 3, title: 'Proba 4', short: 'Litera inițială', icon: '🔤' },
+      { id: 4, title: 'Proba 5', short: 'Adunare & Scădere', icon: '➕' }
+    ];
+
+    // Proba 1: Obiecte mixte din sacul lui Moș Nicolae
+    const STAGE1_ITEMS = [
+      { id: 'mar', name: 'Măr', emoji: '🍎', kind: 'food', reason: 'Mărul este un fruct delicios și sănătos!' },
+      { id: 'minge', name: 'Minge', emoji: '⚽', kind: 'toy', reason: 'Mingea este o jucărie, nu se mănâncă! Mai caută alimente.' },
+      { id: 'portocala', name: 'Portocală', emoji: '🍊', kind: 'food', reason: 'Portocala este un fruct parfumat de iarnă!' },
+      { id: 'fular', name: 'Fular', emoji: '🧣', kind: 'clothes', reason: 'Fularul este o haină de iarnă, nu se mănâncă! Mai caută alimente.' },
+      { id: 'turta', name: 'Turtă dulce', emoji: '🍪', kind: 'food', reason: 'Turta dulce este o bunătate de mâncat!' },
+      { id: 'masinuta', name: 'Mașinuță', emoji: '🚗', kind: 'toy', reason: 'Mașinuța este o jucărie, nu se mănâncă! Mai caută alimente.' },
+      { id: 'caciula', name: 'Căciulă', emoji: '🧢', kind: 'clothes', reason: 'Căciula ține de cald pe cap, nu se mănâncă! Mai caută alimente.' },
+      { id: 'banana', name: 'Banană', emoji: '🍌', kind: 'food', reason: 'Banana este un fruct dulce și bun!' },
+      { id: 'papusa', name: 'Păpușă', emoji: '🪆', kind: 'toy', reason: 'Păpușa este o jucărie, nu se mănâncă! Mai caută alimente.' },
+      { id: 'ghetuta', name: 'Ghetuță', emoji: '🥾', kind: 'clothes', reason: 'Ghetuța este încălțăminte, nu se mănâncă! Mai caută alimente.' }
+    ];
+
+    // Proba 2: Sortare în 3 categorii (Jucării, Îmbrăcăminte, Încălțăminte)
+    const STAGE2_ITEMS = [
+      { id: 's2-minge', name: 'Minge', emoji: '⚽', cat: 'toys' },
+      { id: 's2-trenulet', name: 'Trenuleț', emoji: '🚂', cat: 'toys' },
+      { id: 's2-trompeta', name: 'Trompetă', emoji: '🎺', cat: 'toys' },
+      { id: 's2-rata', name: 'Rață de jucărie', emoji: '🦆', cat: 'toys' },
+      { id: 's2-fular', name: 'Fular', emoji: '🧣', cat: 'clothes' },
+      { id: 's2-caciula', name: 'Căciulă', emoji: '🧢', cat: 'clothes' },
+      { id: 's2-pulover', name: 'Pulover', emoji: '🧥', cat: 'clothes' },
+      { id: 's2-ghete', name: 'Ghete', emoji: '🥾', cat: 'shoes' },
+      { id: 's2-cizme', name: 'Cizme', emoji: '👢', cat: 'shoes' },
+      { id: 's2-adidasi', name: 'Adidași', emoji: '👟', cat: 'shoes' }
+    ];
+
+    const STAGE2_CATEGORIES = [
+      { id: 'toys', label: 'Jucării', icon: '🧸', bgClass: 'bg-amber-50 border-amber-400 text-amber-950' },
+      { id: 'clothes', label: 'Îmbrăcăminte', icon: '🧥', bgClass: 'bg-sky-50 border-sky-400 text-sky-950' },
+      { id: 'shoes', label: 'Încălțăminte', icon: '👢', bgClass: 'bg-emerald-50 border-emerald-400 text-emerald-950' }
+    ];
+
+    // Proba 3: Numără și asociază cifra (1-6)
+    const STAGE3_ROUNDS = [
+      {
+        id: 'r3-1',
+        question: 'Câte mingi a scos Moș Nicolae din sac?',
+        emoji: '⚽',
+        singular: 'minge',
+        plural: 'mingi',
+        count: 3,
+        options: [2, 3, 5]
+      },
+      {
+        id: 'r3-2',
+        question: 'Câte căciuli călduroase sunt pregătite?',
+        emoji: '🧢',
+        singular: 'căciulă',
+        plural: 'căciuli',
+        count: 5,
+        options: [4, 5, 6]
+      },
+      {
+        id: 'r3-3',
+        question: 'Câte mere roșii sunt în coșuleț?',
+        emoji: '🍎',
+        singular: 'măr',
+        plural: 'mere',
+        count: 4,
+        options: [1, 4, 6]
+      },
+      {
+        id: 'r3-4',
+        question: 'Câte bomboane dulci a adus Moș Nicolae?',
+        emoji: '🍬',
+        singular: 'bomboană',
+        plural: 'bomboane',
+        count: 6,
+        options: [3, 5, 6]
+      }
+    ];
+
+    // Proba 4: Litera inițială a cadourilor din sac
+    const STAGE4_GIFTS = [
+      {
+        id: 'gift-minge',
+        word: 'MINGE',
+        displayParts: ['M', 'INGE'],
+        letter: 'M',
+        emoji: '⚽',
+        choices: ['M', 'C', 'F', 'R']
+      },
+      {
+        id: 'gift-carte',
+        word: 'CARTE',
+        displayParts: ['C', 'ARTE'],
+        letter: 'C',
+        emoji: '📚',
+        choices: ['U', 'C', 'M', 'F']
+      },
+      {
+        id: 'gift-fular',
+        word: 'FULAR',
+        displayParts: ['F', 'ULAR'],
+        letter: 'F',
+        emoji: '🧣',
+        choices: ['R', 'U', 'F', 'M']
+      },
+      {
+        id: 'gift-umbrela',
+        word: 'UMBRELĂ',
+        displayParts: ['U', 'MBRELĂ'],
+        letter: 'U',
+        emoji: '☂️',
+        choices: ['M', 'C', 'U', 'R']
+      },
+      {
+        id: 'gift-rata',
+        word: 'RAȚĂ DE JUCĂRIE',
+        displayParts: ['R', 'AȚĂ DE JUCĂRIE'],
+        letter: 'R',
+        emoji: '🦆',
+        choices: ['F', 'R', 'U', 'C']
+      }
+    ];
+
+    // Proba 5: Probleme scurte de adunare și scădere (limita 1-6)
+    const STAGE5_PROBLEMS = [
+      {
+        id: 'prob-1',
+        type: 'sub',
+        emoji: '🚗',
+        title: 'Mașinuțele din sac',
+        story: 'Moș Nicolae a avut 6 mașinuțe, iar acum mai are 4. Câte mașinuțe lipsesc / s-au dat?',
+        initialCount: 6,
+        remainingCount: 4,
+        answer: 2,
+        formula: '6 − 4 = 2',
+        explanation: 'Din 6 mașinuțe au rămas 4, deci lipsesc 2 mașinuțe.'
+      },
+      {
+        id: 'prob-2',
+        type: 'sub',
+        emoji: '🎺',
+        title: 'Trompetele vesele',
+        story: 'Moș Nicolae a avut 5 trompete, iar acum mai are 4. Câte trompete s-au dat / lipsesc?',
+        initialCount: 5,
+        remainingCount: 4,
+        answer: 1,
+        formula: '5 − 4 = 1',
+        explanation: 'Din 5 trompete a rămas 1 mai puțin (4), deci s-a dat 1 trompetă.'
+      },
+      {
+        id: 'prob-3',
+        type: 'sub',
+        emoji: '🚂',
+        title: 'Trenulețele colorate',
+        story: 'Moș Nicolae a avut 4 trenulețe, iar acum mai are 2. Câte trenulețe s-au dat / lipsesc?',
+        initialCount: 4,
+        remainingCount: 2,
+        answer: 2,
+        formula: '4 − 2 = 2',
+        explanation: 'Din 4 trenulețe au rămas 2, deci s-au dat 2 trenulețe.'
+      },
+      {
+        id: 'prob-4',
+        type: 'add',
+        emoji: '🪆',
+        title: 'Păpușile lui Moș Nicolae',
+        story: 'Moș Nicolae are 5 păpuși și vrea să aibă 6. Câte păpuși îi mai trebuie?',
+        initialCount: 5,
+        targetCount: 6,
+        answer: 1,
+        formula: '5 + 1 = 6',
+        explanation: 'Are 5 păpuși și mai adaugă 1 păpușă ca să ajungă la 6.'
+      }
+    ];
+
+    /* =========================================================================
+       3. STAREA GLOBALĂ A JOCULUI
+       ========================================================================= */
+    const state = {
+      screen: 'intro', // 'intro' | 'stage' | 'finish'
+      currentStage: 0, // 0..4
+      starsEarned: [false, false, false, false, false],
+
+      // Starea Probei 1
+      s1Collected: [],
+      s1Feedback: null, // { type: 'good' | 'warn', text: string }
+      s1ShakingId: null,
+
+      // Starea Probei 2
+      s2SelectedId: null,
+      s2DraggedId: null,
+      s2Placed: {}, // itemId -> categoryId
+      s2Feedback: null,
+      s2ShakingId: null,
+
+      // Starea Probei 3
+      s3Index: 0,
+      s3Solved: [false, false, false, false],
+      s3Feedback: null,
+      s3WrongChoice: null,
+
+      // Starea Probei 4
+      s4Index: 0,
+      s4Solved: [false, false, false, false, false],
+      s4Feedback: null,
+      s4WrongChoice: null,
+
+      // Starea Probei 5
+      s5Index: 0,
+      s5Solved: [false, false, false, false],
+      s5Feedback: null,
+      s5WrongChoice: null
+    };
+
+    /* =========================================================================
+       4. INIȚIALIZARE FUNDAL ȘI UTILITARE
+       ========================================================================= */
+    function initSnowflakes() {
+      const container = document.getElementById('snow-container');
+      const flakes = ['❄', '❅', '✦', '•'];
+      for (let i = 0; i < 18; i++) {
+        const el = document.createElement('div');
+        el.className = 'snowflake';
+        el.textContent = flakes[i % flakes.length];
+        el.style.left = `${(i * 5.6) % 100}%`;
+        el.style.fontSize = `${12 + (i % 4) * 5}px`;
+        el.style.animationDuration = `${9 + (i % 6) * 2.5}s`;
+        el.style.animationDelay = `${-(i * 1.3)}s`;
+        container.appendChild(el);
+      }
+    }
+
+    function getTotalStars() {
+      return state.starsEarned.filter(Boolean).length;
+    }
+
+    function updateHeaderUI() {
+      document.getElementById('stars-count').textContent = getTotalStars();
+
+      const stepper = document.getElementById('stepper-bar');
+      stepper.innerHTML = STAGES_META.map((st, idx) => {
+        const isCurrent = state.screen === 'stage' && state.currentStage === idx;
+        const isDone = state.starsEarned[idx];
+
+        let btnClasses = 'bg-slate-100 border-slate-200 text-slate-700 hover:bg-amber-50';
+        if (isCurrent) {
+          btnClasses = 'bg-amber-300 border-amber-500 text-slate-950 ring-2 ring-amber-200 shadow-sm';
+        } else if (isDone) {
+          btnClasses = 'bg-emerald-100 border-emerald-400 text-emerald-950';
+        }
+
+        return `
+          <button onclick="goToStage(${idx})" class="flex flex-col sm:flex-row items-center justify-center gap-1 px-2 py-1.5 sm:py-2 rounded-2xl border-2 text-xs font-extrabold transition cursor-pointer ${btnClasses}" title="${st.title}: ${st.short}">
+            <span class="text-sm sm:text-base">${isDone ? '⭐' : st.icon}</span>
+            <span class="truncate max-w-full">${st.title}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleSound() {
+      const next = !SoundFX.isEnabled();
+      SoundFX.setEnabled(next);
+      document.getElementById('sound-icon').textContent = next ? '🔊' : '🔇';
+      const label = document.getElementById('sound-label');
+      if (label) label.textContent = next ? 'Sunet ON' : 'Sunet OFF';
+      if (next) SoundFX.click();
+    }
+
+    function toggleStageDrawer() {
+      SoundFX.click();
+      const drawer = document.getElementById('teacher-nav');
+      drawer.classList.toggle('hidden');
+    }
+
+    function goToScreen(screenName) {
+      SoundFX.click();
+      state.screen = screenName;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goToStage(idx) {
+      SoundFX.click();
+      state.screen = 'stage';
+      state.currentStage = Math.max(0, Math.min(STAGES_META.length - 1, idx));
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function awardStageStar(stageIdx) {
+      const wasAlreadyDone = state.starsEarned[stageIdx];
+      state.starsEarned[stageIdx] = true;
+      updateHeaderUI();
+      if (!wasAlreadyDone) {
+        SoundFX.good();
+      }
+    }
+
+    function goNextStageOrFinish() {
+      SoundFX.click();
+      if (state.currentStage < STAGES_META.length - 1) {
+        state.currentStage += 1;
+        state.screen = 'stage';
+      } else {
+        state.screen = 'finish';
+        SoundFX.fanfare();
+      }
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetEntireGame() {
+      SoundFX.click();
+      state.screen = 'intro';
+      state.currentStage = 0;
+      state.starsEarned = [false, false, false, false, false];
+
+      state.s1Collected = [];
+      state.s1Feedback = null;
+      state.s1ShakingId = null;
+
+      state.s2SelectedId = null;
+      state.s2DraggedId = null;
+      state.s2Placed = {};
+      state.s2Feedback = null;
+      state.s2ShakingId = null;
+
+      state.s3Index = 0;
+      state.s3Solved = [false, false, false, false];
+      state.s3Feedback = null;
+      state.s3WrongChoice = null;
+
+      state.s4Index = 0;
+      state.s4Solved = [false, false, false, false, false];
+      state.s4Feedback = null;
+      state.s4WrongChoice = null;
+
+      state.s5Index = 0;
+      state.s5Solved = [false, false, false, false];
+      state.s5Feedback = null;
+      state.s5WrongChoice = null;
+
+      document.getElementById('teacher-nav').classList.add('hidden');
+      render();
+    }
+
+    /* =========================================================================
+       5. ECRANUL INTRODUCERE (POVESTEA LUI MOȘ NICOLAE LA GRĂDINIȚĂ)
+       ========================================================================= */
+    function renderIntro() {
+      return `
+        <section class="genially-card rounded-3xl p-5 sm:p-8 md:p-10 animate-pop">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+            <!-- Ilustrație Moș Nicolae -->
+            <div class="lg:col-span-5 flex flex-col items-center justify-center text-center">
+              <div class="relative w-44 h-44 sm:w-56 sm:h-56 rounded-full bg-gradient-to-b from-sky-200 via-sky-100 to-amber-100 border-4 border-amber-400 shadow-xl flex items-center justify-center animate-float">
+                <span class="text-7xl sm:text-8xl select-none">🎅</span>
+                <span class="absolute -bottom-2 -right-2 text-4xl sm:text-5xl bg-white rounded-2xl p-2 border-2 border-amber-300 shadow-md">🎒</span>
+                <span class="absolute -top-2 -left-2 text-3xl sm:text-4xl bg-amber-300 rounded-full p-2 border-2 border-white shadow">⭐</span>
+              </div>
+              <div class="mt-4 inline-flex items-center gap-2 bg-red-700 text-amber-100 font-extrabold px-4 py-1.5 rounded-full text-xs sm:text-sm shadow">
+                <span>❄️</span>
+                <span>5 Decembrie / Seara de Moș Nicolae</span>
+              </div>
+            </div>
+
+            <!-- Povestea caldă și butonul Începe aventura -->
+            <div class="lg:col-span-7 space-y-4 sm:space-y-5 text-center lg:text-left">
+              <div class="inline-block bg-amber-200/80 text-amber-950 font-extrabold px-3.5 py-1 rounded-full text-xs sm:text-sm border border-amber-400">
+                Poveste interactivă pentru Grupa Mare
+              </div>
+
+              <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 leading-tight">
+                Moș Nicolae a sosit la grădiniță!
+              </h2>
+
+              <p class="text-base sm:text-lg text-slate-700 leading-relaxed font-semibold">
+                Clopoțelul a sunat vesel în sala de grupă! Moș Nicolae a venit cu sacul plin de surprize și vrea să se joace împreună cu voi. Înainte să împartă darurile, vă invită să rezolvați <span class="text-red-700 font-extrabold">5 probe vesele</span>: alegem bunătăți de mâncat, sortăm cadourile, numărăm cifrele, găsim litera inițială și rezolvăm mici probleme cu jucării!
+              </p>
+
+              <!-- Previzualizare rapidă a celor 5 probe -->
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-1">
+                ${STAGES_META.map(s => `
+                  <div class="bg-white/90 border-2 border-amber-200 rounded-2xl p-2 text-center shadow-sm">
+                    <div class="text-2xl">${s.icon}</div>
+                    <div class="text-xs font-extrabold text-slate-800 mt-0.5 leading-tight">${s.short}</div>
+                  </div>
+                `).join('')}
+              </div>
+
+              <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
+                <button onclick="goToStage(0)" class="w-full sm:w-auto pulse-gold bg-gradient-to-r from-red-600 via-red-600 to-amber-600 hover:from-red-700 hover:to-amber-700 text-white font-display font-bold text-xl sm:text-2xl px-8 py-4 rounded-3xl border-2 border-amber-200 shadow-lg hover:scale-[1.02] active:scale-95 transition cursor-pointer flex items-center justify-center gap-3">
+                  <span>Începe aventura!</span>
+                  <span>🚀</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    /* =========================================================================
+       6. PROBA 1 – CE SE MĂNÂNCĂ? (ALEGERE DOAR A ALIMENTELOR DIN SAC)
+       ========================================================================= */
+    function handleStage1Pick(itemId) {
+      const item = STAGE1_ITEMS.find(i => i.id === itemId);
+      if (!item) return;
+
+      if (state.s1Collected.includes(itemId)) {
+        SoundFX.click();
+        state.s1Feedback = {
+          type: 'good',
+          text: `${item.emoji} ${item.name} este deja în coșul cu bunătăți!`
+        };
+        render();
+        return;
+      }
+
+      if (item.kind === 'food') {
+        SoundFX.good();
+        state.s1Collected.push(itemId);
+        state.s1ShakingId = null;
+
+        const totalFoods = STAGE1_ITEMS.filter(i => i.kind === 'food').length;
+        if (state.s1Collected.length === totalFoods) {
+          awardStageStar(0);
+          state.s1Feedback = {
+            type: 'good',
+            text: `Bravo, copiilor! Ați pus în coș toate cele ${totalFoods} alimente! Ați câștigat o stea! ⭐`
+          };
+        } else {
+          state.s1Feedback = {
+            type: 'good',
+            text: `Foarte bine! ${item.reason} (${state.s1Collected.length}/${totalFoods} alimente găsite)`
+          };
+        }
+      } else {
+        SoundFX.gentleRetry();
+        state.s1ShakingId = itemId;
+        state.s1Feedback = {
+          type: 'warn',
+          text: `${item.emoji} ${item.reason}`
+        };
+      }
+
+      render();
+      if (state.s1ShakingId) {
+        setTimeout(() => {
+          state.s1ShakingId = null;
+          const el = document.getElementById(`s1-item-${itemId}`);
+          if (el) el.classList.remove('animate-shake');
+        }, 500);
+      }
+    }
+
+    function renderStage1() {
+      const foods = STAGE1_ITEMS.filter(i => i.kind === 'food');
+      const collectedFoods = foods.filter(f => state.s1Collected.includes(f.id));
+      const allDone = collectedFoods.length === foods.length;
+
+      return `
+        <section class="genially-card rounded-3xl p-4 sm:p-7 animate-pop space-y-5">
+          <!-- Antet probă -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b-2 border-amber-200 pb-4">
+            <div>
+              <span class="inline-block bg-red-100 text-red-800 font-extrabold text-xs sm:text-sm px-3 py-1 rounded-full border border-red-200">
+                Proba 1 din 5 • Sortare & Atenție
+              </span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
+                Ce se mănâncă din sacul lui Moș Nicolae?
+              </h2>
+              <p class="text-sm sm:text-base text-slate-700 font-semibold mt-0.5">
+                Apasă <span class="underline decoration-emerald-500 decoration-2 font-extrabold">DOAR pe alimente</span> ca să le pui în coșul bunătăților! Jucăriile și hainele nu se mănâncă.
+              </p>
+            </div>
+            <div class="bg-emerald-100 border-2 border-emerald-400 text-emerald-950 px-4 py-2.5 rounded-2xl font-extrabold text-sm sm:text-base text-center shrink-0">
+              🧺 Alimente în coș: <span id="s1-progress">${collectedFoods.length} / ${foods.length}</span>
+            </div>
+          </div>
+
+          <!-- Mesaj feedback -->
+          ${renderFeedbackBanner(state.s1Feedback)}
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <!-- Sacul cu obiecte mixte -->
+            <div class="lg:col-span-8 bg-white/85 rounded-3xl border-2 border-amber-200 p-4 sm:p-5">
+              <div class="flex items-center gap-2 mb-3 font-display font-bold text-lg text-slate-800">
+                <span class="text-2xl">🎒</span>
+                <span>Obiectele din sacul lui Moș Nicolae:</span>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+                ${STAGE1_ITEMS.map(item => {
+                  const isCollected = state.s1Collected.includes(item.id);
+                  const isShaking = state.s1ShakingId === item.id;
+                  return `
+                    <button
+                      id="s1-item-${item.id}"
+                      onclick="handleStage1Pick('${item.id}')"
+                      class="tile-btn ${isShaking ? 'animate-shake' : ''} flex flex-col items-center justify-center p-3 rounded-2xl border-2 min-h-[108px] cursor-pointer ${
+                        isCollected
+                          ? 'bg-emerald-50 border-emerald-400 opacity-75'
+                          : 'bg-amber-50/70 hover:bg-amber-100 border-amber-300'
+                      }"
+                    >
+                      <span class="text-4xl sm:text-5xl mb-1.5 select-none">${item.emoji}</span>
+                      <span class="font-extrabold text-xs sm:text-sm text-slate-900 text-center leading-tight">${item.name}</span>
+                      ${isCollected ? '<span class="mt-1 text-[11px] font-extrabold bg-emerald-500 text-white px-2 py-0.5 rounded-full">✓ În coș</span>' : ''}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Coșul Bunătăți de mâncat -->
+            <div class="lg:col-span-4 bg-gradient-to-b from-amber-100 to-orange-100 rounded-3xl border-2 border-amber-400 p-4 sm:p-5 shadow-inner flex flex-col justify-between min-h-[240px]">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <h3 class="font-display font-bold text-lg sm:text-xl text-amber-950 flex items-center gap-2">
+                    <span class="text-2xl">🧺</span>
+                    <span>Bunătăți de mâncat</span>
+                  </h3>
+                </div>
+
+                ${
+                  collectedFoods.length === 0
+                    ? `<div class="bg-white/75 border-2 border-dashed border-amber-300 rounded-2xl p-6 text-center text-slate-600 font-bold text-sm">
+                         Coșul este gol deocamdată.<br/>Atinge fructele și dulciurile din sac!
+                       </div>`
+                    : `<div class="flex flex-wrap gap-2">
+                         ${collectedFoods.map(f => `
+                           <div class="bg-white border-2 border-emerald-400 rounded-2xl px-3 py-1.5 flex items-center gap-1.5 shadow-sm animate-pop">
+                             <span class="text-xl">${f.emoji}</span>
+                             <span class="font-extrabold text-xs sm:text-sm text-slate-900">${f.name}</span>
+                           </div>
+                         `).join('')}
+                       </div>`
+                }
+              </div>
+
+              <div class="mt-5 pt-3 border-t border-amber-300/80 flex items-center justify-between gap-2">
+                <button onclick="resetStage1()" class="px-3.5 py-2 rounded-2xl bg-white hover:bg-amber-50 border border-amber-300 text-xs sm:text-sm font-extrabold text-slate-700 cursor-pointer">
+                  ↻ Reia proba
+                </button>
+                ${
+                  allDone
+                    ? `<button onclick="goNextStageOrFinish()" class="px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-base sm:text-lg shadow-md cursor-pointer flex items-center gap-1.5">
+                         <span>Proba 2</span>
+                         <span>➔</span>
+                       </button>`
+                    : `<span class="text-xs font-extrabold text-amber-900">Mai găsește ${foods.length - collectedFoods.length}</span>`
+                }
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function resetStage1() {
+      SoundFX.click();
+      state.s1Collected = [];
+      state.s1Feedback = null;
+      state.s1ShakingId = null;
+      render();
+    }
+
+    /* =========================================================================
+       7. PROBA 2 – SORTARE PE CATEGORII (JUCĂRII, ÎMBRĂCĂMINTE, ÎNCĂLȚĂMINTE)
+       ========================================================================= */
+    function selectStage2Item(itemId) {
+      if (state.s2Placed[itemId]) return;
+      SoundFX.click();
+      state.s2SelectedId = state.s2SelectedId === itemId ? null : itemId;
+      state.s2Feedback = null;
+      render();
+    }
+
+    function onStage2DragStart(event, itemId) {
+      if (state.s2Placed[itemId]) {
+        event.preventDefault();
+        return;
+      }
+      state.s2DraggedId = itemId;
+      state.s2SelectedId = itemId;
+      if (event.dataTransfer) {
+        event.dataTransfer.setData('text/plain', itemId);
+        event.dataTransfer.effectAllowed = 'move';
+      }
+    }
+
+    function onStage2DragOver(event) {
+      event.preventDefault();
+      if (event.dataTransfer) {
+        event.dataTransfer.dropEffect = 'move';
+      }
+    }
+
+    function onStage2Drop(event, categoryId) {
+      event.preventDefault();
+      let itemId = state.s2DraggedId;
+      if (!itemId && event.dataTransfer) {
+        itemId = event.dataTransfer.getData('text/plain');
+      }
+      state.s2DraggedId = null;
+      if (itemId) {
+        placeStage2ItemInCategory(itemId, categoryId);
+      }
+    }
+
+    function placeStage2ItemInCategory(itemId, categoryId) {
+      const item = STAGE2_ITEMS.find(i => i.id === itemId);
+      const catObj = STAGE2_CATEGORIES.find(c => c.id === categoryId);
+      if (!item || !catObj || state.s2Placed[itemId]) return;
+
+      if (item.cat === categoryId) {
+        SoundFX.good();
+        state.s2Placed[itemId] = categoryId;
+        state.s2SelectedId = null;
+        state.s2ShakingId = null;
+
+        const total = STAGE2_ITEMS.length;
+        const placedCount = Object.keys(state.s2Placed).length;
+
+        if (placedCount === total) {
+          awardStageStar(1);
+          state.s2Feedback = {
+            type: 'good',
+            text: `Minunat! Toate cele ${total} obiecte sunt așezate corect în cutii! Stea câștigată! ⭐`
+          };
+        } else {
+          state.s2Feedback = {
+            type: 'good',
+            text: `Bravo! ${item.emoji} ${item.name} merge la „${catObj.label}” (${placedCount}/${total}).`
+          };
+        }
+      } else {
+        SoundFX.gentleRetry();
+        state.s2ShakingId = itemId;
+        state.s2Feedback = {
+          type: 'warn',
+          text: `${item.emoji} ${item.name} nu se potrivește la „${catObj.label}”. Încearcă altă cutie!`
+        };
+      }
+
+      render();
+      if (state.s2ShakingId) {
+        setTimeout(() => {
+          state.s2ShakingId = null;
+          const el = document.getElementById(`s2-chip-${itemId}`);
+          if (el) el.classList.remove('animate-shake');
+        }, 500);
+      }
+    }
+
+    function resetStage2() {
+      SoundFX.click();
+      state.s2SelectedId = null;
+      state.s2DraggedId = null;
+      state.s2Placed = {};
+      state.s2Feedback = null;
+      state.s2ShakingId = null;
+      render();
+    }
+
+    function renderStage2() {
+      const remainingItems = STAGE2_ITEMS.filter(i => !state.s2Placed[i.id]);
+      const allDone = remainingItems.length === 0;
+
+      return `
+        <section class="genially-card rounded-3xl p-4 sm:p-7 animate-pop space-y-5">
+          <!-- Antet -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b-2 border-amber-200 pb-4">
+            <div>
+              <span class="inline-block bg-indigo-100 text-indigo-900 font-extrabold text-xs sm:text-sm px-3 py-1 rounded-full border border-indigo-200">
+                Proba 2 din 5 • Clasificare pe categorii
+              </span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
+                Grupează darurile: Jucării, Îmbrăcăminte și Încălțăminte
+              </h2>
+              <p class="text-sm sm:text-base text-slate-700 font-semibold mt-0.5">
+                Atinge un obiect și apoi apasă pe cutia potrivită (sau trage obiectul direct în cutie).
+              </p>
+            </div>
+            <div class="bg-amber-100 border-2 border-amber-400 text-amber-950 px-4 py-2.5 rounded-2xl font-extrabold text-sm sm:text-base text-center shrink-0">
+              📦 Așezate: ${Object.keys(state.s2Placed).length} / ${STAGE2_ITEMS.length}
+            </div>
+          </div>
+
+          ${renderFeedbackBanner(state.s2Feedback)}
+
+          <!-- Obiecte de sortat -->
+          <div class="bg-white/85 rounded-3xl border-2 border-amber-200 p-4">
+            <div class="text-sm font-extrabold text-slate-700 mb-3 flex items-center justify-between flex-wrap gap-2">
+              <span>🎁 Obiecte pregătite pentru sortare:</span>
+              ${
+                state.s2SelectedId
+                  ? `<span class="bg-amber-200 text-amber-950 px-3 py-1 rounded-full text-xs">
+                       Obiect selectat: <strong>${STAGE2_ITEMS.find(x => x.id === state.s2SelectedId)?.name || ''}</strong> — apasă pe o cutie!
+                     </span>`
+                  : `<span class="text-xs text-slate-500">Selectează un obiect de mai jos</span>`
+              }
+            </div>
+
+            ${
+              remainingItems.length === 0
+                ? `<div class="text-center py-4 font-display font-bold text-emerald-700 text-lg">
+                     🎉 Toate obiectele au fost sortate cu succes!
+                   </div>`
+                : `<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5">
+                     ${remainingItems.map(item => {
+                       const isSelected = state.s2SelectedId === item.id;
+                       const isShaking = state.s2ShakingId === item.id;
+                       return `
+                         <button
+                           id="s2-chip-${item.id}"
+                           draggable="true"
+                           ondragstart="onStage2DragStart(event, '${item.id}')"
+                           onclick="selectStage2Item('${item.id}')"
+                           class="tile-btn ${isShaking ? 'animate-shake' : ''} flex items-center gap-2.5 p-3 rounded-2xl border-2 cursor-pointer text-left ${
+                             isSelected
+                               ? 'bg-amber-200 border-amber-600 ring-2 ring-amber-400 scale-[1.02]'
+                               : 'bg-amber-50/70 hover:bg-amber-100 border-amber-300'
+                           }"
+                         >
+                           <span class="text-3xl select-none shrink-0">${item.emoji}</span>
+                           <span class="font-extrabold text-xs sm:text-sm text-slate-900 leading-tight">${item.name}</span>
+                         </button>
+                       `;
+                     }).join('')}
+                   </div>`
+            }
+          </div>
+
+          <!-- Cele 3 cutii / categorii -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            ${STAGE2_CATEGORIES.map(cat => {
+              const itemsInCat = STAGE2_ITEMS.filter(i => state.s2Placed[i.id] === cat.id);
+              return `
+                <div
+                  ondragover="onStage2DragOver(event)"
+                  ondrop="onStage2Drop(event, '${cat.id}')"
+                  onclick="${state.s2SelectedId ? `placeStage2ItemInCategory('${state.s2SelectedId}', '${cat.id}')` : ''}"
+                  class="rounded-3xl border-3 p-4 min-h-[190px] flex flex-col justify-between transition ${cat.bgClass} ${
+                    state.s2SelectedId ? 'ring-2 ring-offset-2 ring-amber-400 cursor-pointer hover:scale-[1.01]' : ''
+                  }"
+                >
+                  <div>
+                    <div class="flex items-center justify-between mb-3 pb-2 border-b border-current/15">
+                      <div class="flex items-center gap-2">
+                        <span class="text-3xl">${cat.icon}</span>
+                        <h3 class="font-display font-bold text-xl">${cat.label}</h3>
+                      </div>
+                      <span class="bg-white/80 px-2.5 py-0.5 rounded-full text-xs font-extrabold">
+                        ${itemsInCat.length}
+                      </span>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2">
+                      ${
+                        itemsInCat.length === 0
+                          ? `<p class="text-xs sm:text-sm font-bold opacity-70 py-3">
+                               ${state.s2SelectedId ? 'Apasă aici pentru a pune obiectul selectat' : 'Trage sau atinge obiectele potrivite'}
+                             </p>`
+                          : itemsInCat.map(it => `
+                              <div class="bg-white/95 border border-current/25 rounded-2xl px-2.5 py-1.5 flex items-center gap-1.5 shadow-sm animate-pop">
+                                <span class="text-xl">${it.emoji}</span>
+                                <span class="font-extrabold text-xs sm:text-sm">${it.name}</span>
+                              </div>
+                            `).join('')
+                      }
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Bara de acțiuni Proba 2 -->
+          <div class="flex items-center justify-between gap-3 pt-2">
+            <button onclick="resetStage2()" class="px-4 py-2.5 rounded-2xl bg-white hover:bg-amber-50 border-2 border-amber-300 text-sm font-extrabold text-slate-800 cursor-pointer">
+              ↻ Reia sortarea
+            </button>
+            ${
+              allDone
+                ? `<button onclick="goNextStageOrFinish()" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-lg shadow-md cursor-pointer flex items-center gap-2">
+                     <span>Proba 3</span>
+                     <span>➔</span>
+                   </button>`
+                : `<span class="text-xs sm:text-sm font-extrabold text-slate-600">Sortează toate cele ${STAGE2_ITEMS.length} daruri</span>`
+            }
+          </div>
+        </section>
+      `;
+    }
+
+    /* =========================================================================
+       8. PROBA 3 – NUMĂRĂ ȘI ASOCIAZĂ CIFRA (1–6)
+       ========================================================================= */
+    function selectStage3Round(idx) {
+      SoundFX.click();
+      state.s3Index = idx;
+      state.s3Feedback = null;
+      state.s3WrongChoice = null;
+      render();
+    }
+
+    function answerStage3(chosenNum) {
+      const round = STAGE3_ROUNDS[state.s3Index];
+      if (!round) return;
+
+      if (chosenNum === round.count) {
+        SoundFX.good();
+        state.s3Solved[state.s3Index] = true;
+        state.s3WrongChoice = null;
+
+        const wordForm = round.count === 1 ? round.singular : round.plural;
+        state.s3Feedback = {
+          type: 'good',
+          text: `Foarte bine! Am numărat ${round.count} ${wordForm}. Cifra potrivită este ${round.count}!`
+        };
+
+        if (state.s3Solved.every(Boolean)) {
+          awardStageStar(2);
+          state.s3Feedback.text += ' Ai rezolvat toate numărătorile și ai câștigat o stea! ⭐';
+        }
+      } else {
+        SoundFX.gentleRetry();
+        state.s3WrongChoice = chosenNum;
+        state.s3Feedback = {
+          type: 'warn',
+          text: `Mai numărăm o dată cu atenție! Nu sunt ${chosenNum}. Atinge fiecare obiect și numără rar.`
+        };
+      }
+      render();
+    }
+
+    function renderStage3() {
+      const round = STAGE3_ROUNDS[state.s3Index];
+      const allSolved = state.s3Solved.every(Boolean);
+
+      const iconsArray = Array.from({ length: round.count }, (_, i) => i + 1);
+
+      return `
+        <section class="genially-card rounded-3xl p-4 sm:p-7 animate-pop space-y-5">
+          <!-- Antet -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b-2 border-amber-200 pb-4">
+            <div>
+              <span class="inline-block bg-amber-100 text-amber-950 font-extrabold text-xs sm:text-sm px-3 py-1 rounded-full border border-amber-300">
+                Proba 3 din 5 • Numerație & Recunoașterea cifrelor (1–6)
+              </span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
+                Numără darurile și alege cifra corectă!
+              </h2>
+            </div>
+
+            <!-- Selector întrebări Proba 3 -->
+            <div class="flex items-center gap-1.5">
+              ${STAGE3_ROUNDS.map((r, idx) => {
+                const active = idx === state.s3Index;
+                const done = state.s3Solved[idx];
+                return `
+                  <button onclick="selectStage3Round(${idx})" class="w-10 h-10 rounded-2xl font-display font-bold text-base border-2 cursor-pointer transition ${
+                    active
+                      ? 'bg-amber-400 border-amber-600 text-slate-950 scale-105'
+                      : done
+                        ? 'bg-emerald-100 border-emerald-400 text-emerald-900'
+                        : 'bg-white border-amber-200 text-slate-700 hover:bg-amber-50'
+                  }">
+                    ${done ? '✓' : idx + 1}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          ${renderFeedbackBanner(state.s3Feedback)}
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <!-- Zona de numărare vizuală -->
+            <div class="lg:col-span-7 bg-white/90 rounded-3xl border-2 border-amber-200 p-5 sm:p-6 text-center">
+              <p class="font-display font-bold text-xl sm:text-2xl text-slate-900 mb-4">
+                ${round.question}
+              </p>
+
+              <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 min-h-[140px] bg-sky-50/80 border-2 border-dashed border-sky-200 rounded-3xl p-4">
+                ${iconsArray.map(num => `
+                  <button onclick="SoundFX.click()" class="group flex flex-col items-center justify-center bg-white hover:bg-amber-50 border-2 border-amber-300 rounded-2xl px-3.5 py-2.5 shadow-sm transition cursor-pointer" title="Obiectul numărul ${num}">
+                    <span class="text-4xl sm:text-5xl group-hover:scale-110 transition-transform select-none">${round.emoji}</span>
+                    <span class="mt-1 text-xs font-extrabold bg-slate-800 text-amber-300 w-6 h-6 rounded-full flex items-center justify-center">${num}</span>
+                  </button>
+                `).join('')}
+              </div>
+
+              <p class="text-xs sm:text-sm text-slate-500 font-bold mt-3">
+                Sfat: Poți atinge fiecare obiect pe rând ca să îl numeri mai ușor!
+              </p>
+            </div>
+
+            <!-- Cifrele de ales -->
+            <div class="lg:col-span-5 bg-amber-50/90 rounded-3xl border-2 border-amber-300 p-5 text-center space-y-4">
+              <div class="font-display font-bold text-lg sm:text-xl text-amber-950">
+                Care este cifra potrivită?
+              </div>
+
+              <div class="grid grid-cols-3 gap-3">
+                ${round.options.map(opt => {
+                  const isCorrectChosen = state.s3Solved[state.s3Index] && opt === round.count;
+                  const isWrongChosen = state.s3WrongChoice === opt;
+                  let btnStyle = 'bg-white hover:bg-amber-100 border-amber-400 text-slate-900';
+                  if (isCorrectChosen) {
+                    btnStyle = 'bg-emerald-500 border-emerald-700 text-white ring-4 ring-emerald-200';
+                  } else if (isWrongChosen) {
+                    btnStyle = 'bg-rose-100 border-rose-400 text-rose-900 animate-shake';
+                  }
+
+                  return `
+                    <button onclick="answerStage3(${opt})" class="tile-btn font-display font-bold text-4xl sm:text-5xl py-5 rounded-3xl border-3 shadow-md cursor-pointer ${btnStyle}">
+                      ${opt}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <div class="pt-2 flex items-center justify-between gap-2">
+                ${
+                  state.s3Index < STAGE3_ROUNDS.length - 1
+                    ? `<button onclick="selectStage3Round(${state.s3Index + 1})" class="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold text-base sm:text-lg shadow cursor-pointer">
+                         Următoarea grupă ➔
+                       </button>`
+                    : allSolved
+                      ? `<button onclick="goNextStageOrFinish()" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-base sm:text-lg shadow cursor-pointer">
+                           Mergi la Proba 4 ➔
+                         </button>`
+                      : `<span class="w-full text-xs sm:text-sm font-extrabold text-amber-900">Alege cifra corectă pentru această grupă</span>`
+                }
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    /* =========================================================================
+       9. PROBA 4 – LITERA INIȚIALĂ A CADOURILOR DIN SAC
+       ========================================================================= */
+    function selectStage4Gift(idx) {
+      SoundFX.click();
+      state.s4Index = idx;
+      state.s4Feedback = null;
+      state.s4WrongChoice = null;
+      render();
+    }
+
+    function answerStage4Letter(chosenLetter) {
+      const gift = STAGE4_GIFTS[state.s4Index];
+      if (!gift) return;
+
+      if (chosenLetter === gift.letter) {
+        SoundFX.good();
+        SoundFX.speak(gift.word.toLowerCase());
+        state.s4Solved[state.s4Index] = true;
+        state.s4WrongChoice = null;
+
+        state.s4Feedback = {
+          type: 'good',
+          text: `Bravo! Cuvântul „${gift.word}” începe cu litera „${gift.letter}”!`
+        };
+
+        if (state.s4Solved.every(Boolean)) {
+          awardStageStar(3);
+          state.s4Feedback.text += ' Ai găsit toate literele inițiale și ai câștigat o stea! ⭐';
+        }
+      } else {
+        SoundFX.gentleRetry();
+        state.s4WrongChoice = chosenLetter;
+        state.s4Feedback = {
+          type: 'warn',
+          text: `Ascultă cu grijă cum începe cuvântul „${gift.word}”. Nu începe cu litera „${chosenLetter}”.`
+        };
+      }
+      render();
+    }
+
+    function renderStage4() {
+      const gift = STAGE4_GIFTS[state.s4Index];
+      const isSolvedHere = state.s4Solved[state.s4Index];
+      const allSolved = state.s4Solved.every(Boolean);
+
+      return `
+        <section class="genially-card rounded-3xl p-4 sm:p-7 animate-pop space-y-5">
+          <!-- Antet -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b-2 border-amber-200 pb-4">
+            <div>
+              <span class="inline-block bg-purple-100 text-purple-900 font-extrabold text-xs sm:text-sm px-3 py-1 rounded-full border border-purple-200">
+                Proba 4 din 5 • Educarea limbajului (Litera inițială)
+              </span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
+                Cu ce literă începe cadoul din sac?
+              </h2>
+            </div>
+
+            <!-- Selector cadouri (minge, carte, fular, umbrelă, rață de jucărie) -->
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${STAGE4_GIFTS.map((g, idx) => {
+                const active = idx === state.s4Index;
+                const done = state.s4Solved[idx];
+                return `
+                  <button onclick="selectStage4Gift(${idx})" class="px-3 py-2 rounded-2xl font-extrabold text-xs sm:text-sm border-2 cursor-pointer transition flex items-center gap-1 ${
+                    active
+                      ? 'bg-amber-400 border-amber-600 text-slate-950 scale-105'
+                      : done
+                        ? 'bg-emerald-100 border-emerald-400 text-emerald-950'
+                        : 'bg-white border-amber-200 text-slate-700 hover:bg-amber-50'
+                  }">
+                    <span>${g.emoji}</span>
+                    <span>${done ? '✓' : idx + 1}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          ${renderFeedbackBanner(state.s4Feedback)}
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <!-- Ilustrația cadoului și cuvântul -->
+            <div class="lg:col-span-6 bg-white/90 rounded-3xl border-2 border-amber-200 p-6 text-center space-y-4">
+              <div class="w-28 h-28 sm:w-32 sm:h-32 mx-auto rounded-3xl bg-amber-50 border-3 border-amber-300 flex items-center justify-center text-6xl sm:text-7xl shadow-inner animate-float">
+                ${gift.emoji}
+              </div>
+
+              <div class="flex items-center justify-center gap-2">
+                <button onclick="SoundFX.speak('${gift.word.toLowerCase()}')" class="inline-flex items-center gap-1.5 bg-sky-100 hover:bg-sky-200 text-sky-950 font-extrabold text-xs sm:text-sm px-3.5 py-1.5 rounded-full border border-sky-300 cursor-pointer">
+                  <span>🔊</span>
+                  <span>Ascultă cuvântul</span>
+                </button>
+              </div>
+
+              <!-- Cuvântul cu litera inițială evidențiată după rezolvare sau cu spațiu gol înainte -->
+              <div class="pt-2">
+                ${
+                  isSolvedHere
+                    ? `<div class="inline-flex items-baseline justify-center bg-emerald-50 border-2 border-emerald-400 rounded-2xl px-5 py-3 font-display text-2xl sm:text-4xl font-bold tracking-wide">
+                         <span class="text-red-600 underline decoration-4 underline-offset-4 mr-0.5">${gift.displayParts[0]}</span>
+                         <span class="text-slate-800">${gift.displayParts[1]}</span>
+                       </div>`
+                    : `<div class="inline-flex items-baseline justify-center bg-amber-50 border-2 border-amber-300 rounded-2xl px-5 py-3 font-display text-2xl sm:text-4xl font-bold tracking-wide">
+                         <span class="inline-block min-w-[2.2rem] border-b-4 border-red-500 text-red-600 mr-1">?</span>
+                         <span class="text-slate-800">${gift.displayParts[1]}</span>
+                       </div>`
+                }
+              </div>
+            </div>
+
+            <!-- Variantele de litere inițiale -->
+            <div class="lg:col-span-6 bg-amber-50/90 rounded-3xl border-2 border-amber-300 p-5 sm:p-6 text-center space-y-4">
+              <h3 class="font-display font-bold text-xl sm:text-2xl text-amber-950">
+                Alege litera inițială corectă:
+              </h3>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                ${gift.choices.map(ch => {
+                  const isCorrect = isSolvedHere && ch === gift.letter;
+                  const isWrong = state.s4WrongChoice === ch;
+
+                  let cls = 'bg-white hover:bg-amber-100 border-amber-400 text-slate-900';
+                  if (isCorrect) {
+                    cls = 'bg-emerald-500 border-emerald-700 text-white ring-4 ring-emerald-200';
+                  } else if (isWrong) {
+                    cls = 'bg-rose-100 border-rose-400 text-rose-900 animate-shake';
+                  }
+
+                  return `
+                    <button onclick="answerStage4Letter('${ch}')" class="tile-btn font-display font-bold text-4xl sm:text-5xl py-5 rounded-3xl border-3 shadow-md cursor-pointer ${cls}">
+                      ${ch}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <div class="pt-3 flex items-center justify-between gap-2">
+                ${
+                  state.s4Index < STAGE4_GIFTS.length - 1
+                    ? `<button onclick="selectStage4Gift(${state.s4Index + 1})" class="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold text-base sm:text-lg shadow cursor-pointer">
+                         Următorul cadou ➔
+                       </button>`
+                    : allSolved
+                      ? `<button onclick="goNextStageOrFinish()" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-base sm:text-lg shadow cursor-pointer">
+                           Mergi la Proba 5 ➔
+                         </button>`
+                      : `<span class="w-full text-xs sm:text-sm font-extrabold text-amber-900">Alege litera cu care începe darul</span>`
+                }
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    /* =========================================================================
+       10. PROBA 5 – PROBLEME SCURTE DE ADUNARE ȘI SCĂDERE (LIMITA 1–6)
+       ========================================================================= */
+    function selectStage5Problem(idx) {
+      SoundFX.click();
+      state.s5Index = idx;
+      state.s5Feedback = null;
+      state.s5WrongChoice = null;
+      render();
+    }
+
+    function answerStage5(chosenAns) {
+      const prob = STAGE5_PROBLEMS[state.s5Index];
+      if (!prob) return;
+
+      if (chosenAns === prob.answer) {
+        SoundFX.good();
+        state.s5Solved[state.s5Index] = true;
+        state.s5WrongChoice = null;
+
+        state.s5Feedback = {
+          type: 'good',
+          text: `Excelent! Răspunsul este ${prob.answer} (${prob.formula}). ${prob.explanation}`
+        };
+
+        if (state.s5Solved.every(Boolean)) {
+          awardStageStar(4);
+          state.s5Feedback.text += ' Ai rezolvat toate problemele lui Moș Nicolae și ai câștigat o stea! ⭐';
+        }
+      } else {
+        SoundFX.gentleRetry();
+        state.s5WrongChoice = chosenAns;
+        state.s5Feedback = {
+          type: 'warn',
+          text: `Mai verificăm o dată pe desen! Nu este ${chosenAns}. Privește câte jucării sunt și câte lipsesc sau se adaugă.`
+        };
+      }
+      render();
+    }
+
+    function renderStage5Visual(prob, solved) {
+      if (prob.type === 'sub') {
+        // Ex.: a avut 6 mașinuțe, acum mai are 4 -> 2 au plecat/lipsesc
+        const missingCount = prob.initialCount - prob.remainingCount;
+        const slots = Array.from({ length: prob.initialCount }, (_, idx) => {
+          const isMissing = idx >= prob.remainingCount;
+          return `
+            <div class="flex flex-col items-center justify-center rounded-2xl border-2 px-3 py-2 ${
+              isMissing && solved
+                ? 'bg-rose-50 border-rose-300 opacity-65'
+                : 'bg-white border-amber-300 shadow-sm'
+            }">
+              <span class="text-3xl sm:text-4xl select-none ${isMissing && solved ? 'line-through decoration-rose-500 decoration-3' : ''}">${prob.emoji}</span>
+              <span class="text-[11px] font-extrabold mt-0.5 ${isMissing && solved ? 'text-rose-700' : 'text-slate-600'}">
+                ${isMissing && solved ? 'lipsă' : `#${idx + 1}`}
+              </span>
+            </div>
+          `;
+        });
+
+        return `
+          <div class="space-y-3">
+            <div class="text-xs sm:text-sm font-extrabold text-slate-700">
+              A avut <span class="text-indigo-700 font-black">${prob.initialCount}</span> • Acum mai are <span class="text-emerald-700 font-black">${prob.remainingCount}</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-2.5 bg-sky-50/80 border-2 border-dashed border-sky-200 rounded-3xl p-4">
+              ${slots.join('')}
+            </div>
+            ${
+              solved
+                ? `<div class="inline-block bg-emerald-100 border-2 border-emerald-400 text-emerald-950 font-display font-bold text-lg sm:text-xl px-4 py-1.5 rounded-2xl">
+                     Calcul: ${prob.formula} (${missingCount} lipsesc)
+                   </div>`
+                : ''
+            }
+          </div>
+        `;
+      } else {
+        // Tip adunare: are 5 păpuși și vrea să aibă 6 -> îi mai trebuie 1
+        const needed = prob.targetCount - prob.initialCount;
+        const currentSlots = Array.from({ length: prob.initialCount }, (_, i) => `
+          <div class="flex flex-col items-center justify-center rounded-2xl border-2 border-amber-300 bg-white px-3 py-2 shadow-sm">
+            <span class="text-3xl sm:text-4xl select-none">${prob.emoji}</span>
+            <span class="text-[11px] font-extrabold text-slate-600 mt-0.5">#${i + 1}</span>
+          </div>
+        `);
+
+        const neededSlots = Array.from({ length: needed }, () => `
+          <div class="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed ${
+            solved ? 'border-emerald-500 bg-emerald-50' : 'border-amber-500 bg-amber-100/80'
+          } px-3.5 py-2">
+            <span class="text-3xl sm:text-4xl select-none">${solved ? prob.emoji : '❓'}</span>
+            <span class="text-[11px] font-extrabold mt-0.5 ${solved ? 'text-emerald-800' : 'text-amber-900'}">
+              ${solved ? 'adăugată' : 'îi mai trebuie'}
+            </span>
+          </div>
+        `);
+
+        return `
+          <div class="space-y-3">
+            <div class="text-xs sm:text-sm font-extrabold text-slate-700">
+              Are <span class="text-indigo-700 font-black">${prob.initialCount}</span> • Vrea să aibă <span class="text-amber-700 font-black">${prob.targetCount}</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-2.5 bg-sky-50/80 border-2 border-dashed border-sky-200 rounded-3xl p-4">
+              ${currentSlots.join('')}
+              ${neededSlots.join('')}
+            </div>
+            ${
+              solved
+                ? `<div class="inline-block bg-emerald-100 border-2 border-emerald-400 text-emerald-950 font-display font-bold text-lg sm:text-xl px-4 py-1.5 rounded-2xl">
+                     Calcul: ${prob.formula}
+                   </div>`
+                : ''
+            }
+          </div>
+        `;
+      }
+    }
+
+    function renderStage5() {
+      const prob = STAGE5_PROBLEMS[state.s5Index];
+      const isSolvedHere = state.s5Solved[state.s5Index];
+      const allSolved = state.s5Solved.every(Boolean);
+      const choices = [1, 2, 3, 4];
+
+      return `
+        <section class="genially-card rounded-3xl p-4 sm:p-7 animate-pop space-y-5">
+          <!-- Antet -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b-2 border-amber-200 pb-4">
+            <div>
+              <span class="inline-block bg-rose-100 text-rose-900 font-extrabold text-xs sm:text-sm px-3 py-1 rounded-full border border-rose-200">
+                Proba 5 din 5 • Adunare și scădere în limita 1–6
+              </span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
+                Problemele lui Moș Nicolae cu jucării
+              </h2>
+            </div>
+
+            <!-- Selector probleme -->
+            <div class="flex items-center gap-1.5">
+              ${STAGE5_PROBLEMS.map((p, idx) => {
+                const active = idx === state.s5Index;
+                const done = state.s5Solved[idx];
+                return `
+                  <button onclick="selectStage5Problem(${idx})" class="px-3 py-2 rounded-2xl font-display font-bold text-sm border-2 cursor-pointer transition ${
+                    active
+                      ? 'bg-amber-400 border-amber-600 text-slate-950 scale-105'
+                      : done
+                        ? 'bg-emerald-100 border-emerald-400 text-emerald-950'
+                        : 'bg-white border-amber-200 text-slate-700 hover:bg-amber-50'
+                  }">
+                    ${done ? '✓' : 'P' + (idx + 1)}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          ${renderFeedbackBanner(state.s5Feedback)}
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <!-- Enunț și suport vizual -->
+            <div class="lg:col-span-7 bg-white/90 rounded-3xl border-2 border-amber-200 p-5 sm:p-6 text-center space-y-4">
+              <div class="inline-flex items-center gap-2 bg-amber-100 text-amber-950 font-extrabold text-xs sm:text-sm px-3 py-1 rounded-full">
+                <span>${prob.emoji}</span>
+                <span>${prob.title}</span>
+              </div>
+
+              <p class="font-display font-bold text-lg sm:text-2xl text-slate-900 leading-snug">
+                ${prob.story}
+              </p>
+
+              ${renderStage5Visual(prob, isSolvedHere)}
+            </div>
+
+            <!-- Butoane răspuns -->
+            <div class="lg:col-span-5 bg-amber-50/90 rounded-3xl border-2 border-amber-300 p-5 sm:p-6 text-center space-y-4">
+              <h3 class="font-display font-bold text-xl text-amber-950">
+                Alege răspunsul corect:
+              </h3>
+
+              <div class="grid grid-cols-2 gap-3">
+                ${choices.map(num => {
+                  const isCorrect = isSolvedHere && num === prob.answer;
+                  const isWrong = state.s5WrongChoice === num;
+
+                  let cls = 'bg-white hover:bg-amber-100 border-amber-400 text-slate-900';
+                  if (isCorrect) {
+                    cls = 'bg-emerald-500 border-emerald-700 text-white ring-4 ring-emerald-200';
+                  } else if (isWrong) {
+                    cls = 'bg-rose-100 border-rose-400 text-rose-900 animate-shake';
+                  }
+
+                  return `
+                    <button onclick="answerStage5(${num})" class="tile-btn font-display font-bold text-4xl py-4 rounded-3xl border-3 shadow-md cursor-pointer ${cls}">
+                      ${num}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <div class="pt-3">
+                ${
+                  state.s5Index < STAGE5_PROBLEMS.length - 1
+                    ? `<button onclick="selectStage5Problem(${state.s5Index + 1})" class="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold text-base sm:text-lg shadow cursor-pointer">
+                         Următoarea problemă ➔
+                       </button>`
+                    : allSolved
+                      ? `<button onclick="goNextStageOrFinish()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-display font-bold text-lg sm:text-xl shadow-lg cursor-pointer flex items-center justify-center gap-2">
+                           <span>Vezi Diploma de Felicitare</span>
+                           <span>🏆</span>
+                         </button>`
+                      : `<button onclick="goToScreen('finish')" class="w-full py-2.5 rounded-2xl bg-amber-200 hover:bg-amber-300 text-amber-950 font-extrabold text-sm border border-amber-400 cursor-pointer">
+                           Spre ecranul final 🏆
+                         </button>`
+                }
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    /* =========================================================================
+       11. ECRAN FINAL – DIPLOMA / INSIGNA GRUPEI MARI
+       ========================================================================= */
+    function renderFinish() {
+      const total = getTotalStars();
+      let message = 'Moș Nicolae este tare mândru de voi! Ați lucrat minunat împreună la grădiniță.';
+      if (total === 5) {
+        message = 'Felicitări din toată inima! Ați cucerit toate cele 5 stele ale lui Moș Nicolae și ați demonstrat că sunteți adevărați școlari pregătiți pentru clasa pregătitoare!';
+      } else if (total >= 3) {
+        message = 'Foarte frumos, Grupa Mare! Ați rezolvat cu bucurie probele lui Moș Nicolae și ați adunat stele strălucitoare!';
+      }
+
+      const starsDisplay = Array.from({ length: 5 }, (_, i) => `
+        <span class="text-4xl sm:text-5xl transition-transform ${
+          i < total ? 'scale-110 drop-shadow-[0_4px_10px_rgba(245,158,11,0.65)]' : 'opacity-25 grayscale'
+        }">⭐</span>
+      `).join('');
+
+      return `
+        <section class="genially-card rounded-3xl p-5 sm:p-8 md:p-10 text-center animate-pop space-y-6">
+          <div class="inline-flex items-center gap-2 bg-amber-200 text-amber-950 font-extrabold px-4 py-1.5 rounded-full text-xs sm:text-sm border border-amber-400">
+            <span>🏅</span>
+            <span>Diplomă de merit • Grupa Mare</span>
+          </div>
+
+          <div class="max-w-3xl mx-auto bg-white/95 rounded-3xl border-4 border-amber-400 p-6 sm:p-8 shadow-xl relative overflow-hidden">
+            <div class="text-5xl sm:text-6xl mb-2">🎅🎖️🎁</div>
+            <p class="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-red-700">
+              Se acordă copiilor din Grupa Mare
+            </p>
+            <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 mt-1">
+              Prietenii de nădejde ai lui Moș Nicolae!
+            </h2>
+
+            <p class="text-base sm:text-lg text-slate-700 font-semibold mt-3 leading-relaxed">
+              ${message}
+            </p>
+
+            <!-- Afișaj stele câștigate -->
+            <div class="mt-6 bg-amber-50 border-2 border-amber-200 rounded-3xl p-4">
+              <div class="text-xs sm:text-sm font-extrabold text-amber-900 uppercase tracking-wider mb-2">
+                Stele câștigate: ${total} din 5
+              </div>
+              <div class="flex items-center justify-center gap-2 sm:gap-3">
+                ${starsDisplay}
+              </div>
+            </div>
+
+            <!-- Insignele celor 5 probe -->
+            <div class="mt-5 grid grid-cols-2 sm:grid-cols-5 gap-2 text-left">
+              ${STAGES_META.map((s, idx) => {
+                const earned = state.starsEarned[idx];
+                return `
+                  <div class="rounded-2xl border-2 p-2.5 ${
+                    earned ? 'bg-emerald-50 border-emerald-300 text-emerald-950' : 'bg-slate-50 border-slate-200 text-slate-500'
+                  }">
+                    <div class="flex items-center justify-between">
+                      <span class="text-xl">${s.icon}</span>
+                      <span class="text-sm font-extrabold">${earned ? '⭐' : '—'}</span>
+                    </div>
+                    <div class="text-xs font-extrabold mt-1 leading-tight">${s.short}</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+            <button onclick="resetEntireGame()" class="w-full sm:w-auto bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-700 hover:to-amber-700 text-white font-display font-bold text-xl px-8 py-4 rounded-3xl border-2 border-amber-200 shadow-lg cursor-pointer flex items-center justify-center gap-2">
+              <span>↻</span>
+              <span>Joacă din nou</span>
+            </button>
+            <button onclick="goToScreen('intro')" class="w-full sm:w-auto bg-white hover:bg-amber-50 text-slate-800 font-display font-bold text-lg px-6 py-4 rounded-3xl border-2 border-amber-300 shadow cursor-pointer">
+              Înapoi la poveste
+            </button>
+          </div>
+        </section>
+      `;
+    }
+
+    /* =========================================================================
+       12. COMPONENTĂ BANNER FEEDBACK & FUNCȚIA PRINCIPALĂ DE RANDARE
+       ========================================================================= */
+    function renderFeedbackBanner(fb) {
+      if (!fb) return '';
+      const isGood = fb.type === 'good';
+      return `
+        <div class="animate-pop rounded-2xl border-2 px-4 py-3 flex items-center gap-3 font-extrabold text-sm sm:text-base shadow-sm ${
+          isGood
+            ? 'bg-emerald-100 border-emerald-400 text-emerald-950'
+            : 'bg-amber-100 border-amber-400 text-amber-950'
+        }">
+          <span class="text-2xl shrink-0">${isGood ? '🌟' : '💡'}</span>
+          <span>${fb.text}</span>
+        </div>
+      `;
+    }
+
+    function render() {
+      try {
+        updateHeaderUI();
+        const container = document.getElementById('app-content');
+        if (!container) return;
+
+        if (state.screen === 'intro') {
+          container.innerHTML = renderIntro();
+        } else if (state.screen === 'finish') {
+          container.innerHTML = renderFinish();
+        } else {
+          switch (state.currentStage) {
+            case 0:
+              container.innerHTML = renderStage1();
+              break;
+            case 1:
+              container.innerHTML = renderStage2();
+              break;
+            case 2:
+              container.innerHTML = renderStage3();
+              break;
+            case 3:
+              container.innerHTML = renderStage4();
+              break;
+            case 4:
+              container.innerHTML = renderStage5();
+              break;
+            default:
+              container.innerHTML = renderIntro();
+          }
+        }
+      } catch (err) {
+        console.error('Eroare la randarea jocului:', err);
+        const container = document.getElementById('app-content');
+        if (container) {
+          container.innerHTML = `
+            <div class="genially-card rounded-3xl p-6 text-center space-y-3">
+              <div class="text-4xl">🎅</div>
+              <h2 class="font-display text-2xl font-bold text-slate-900">Ups, sacul s-a încurcat puțin!</h2>
+              <p class="text-slate-700 font-semibold">Apasă butonul de mai jos pentru a reîncărca jocul.</p>
+              <button onclick="resetEntireGame()" class="px-5 py-2.5 rounded-2xl bg-red-600 text-white font-bold cursor-pointer">Reîncarcă jocul</button>
+            </div>
+          `;
+        }
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initSnowflakes();
+      render();
+    });
+  </script>
+</body>
+</html>
